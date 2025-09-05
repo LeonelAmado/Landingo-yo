@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Esencia Divina | Perfumes y Cosméticos de Lujo</title>
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="./catalogo.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <div id="header"></div>
+  <body>
+    <!-- -------------------------------------------------------------- -->
+    <header class="header">
+      <a href="#hero" class="logo">Esencia Divina</a>
+      <nav class="nav">
+        <a href="#productos" class="nav-link">Productos</a>
+        <a href="#nuestra-historia" class="nav-link">Nuestra Historia</a>
+        <a href="#ofertas" class="nav-link">Ofertas</a>
+        <a href="#contacto" class="nav-link btn-contacto">Contacto</a>
+      </nav>
+      <div class="hamburger-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </header>
+
+    <main>
+      <section id="hero" class="hero">
+        <div class="hero-content">
+          <h1>Descubre la Esencia de la Belleza</h1>
+          <p>
+            Nuestra colección de perfumes y cosméticos está creada para elevar
+            tu experiencia diaria.
+          </p>
+          <a href="#productos" class="btn btn-primary">Comprar Ahora</a>
+        </div>
+      </section>
+
+      <section id="productos" class="products section">
+        <h2>Nuestros Productos Destacados</h2>
+        <div class="products-grid">
+          <div class="product-card">
+            <img
+              src="https://via.placeholder.com/300"
+              alt="Perfume Éter"
+              class="product-img"
+            />
+            <h3>Perfume Éter</h3>
+            <p class="price">$50</p>
+            <a href="#" class="btn btn-secondary">Ver Detalles</a>
+          </div>
+          <div class="product-card">
+            <img
+              src="https://via.placeholder.com/300"
+              alt="Crema Facial Aura"
+              class="product-img"
+            />
+            <h3>Crema Facial Aura</h3>
+            <p class="price">$35</p>
+            <a href="#" class="btn btn-secondary">Ver Detalles</a>
+          </div>
+          <div class="product-card">
+            <img
+              src="https://via.placeholder.com/300"
+              alt="Set de Labiales Luminosa"
+              class="product-img"
+            />
+            <h3>Set de Labiales Luminosa</h3>
+            <p class="price">$45</p>
+            <a href="#" class="btn btn-secondary">Ver Detalles</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="nuestra-historia" class="about section">
+        <div class="about-content">
+          <h2>Nuestra Historia</h2>
+          <p>
+            Desde nuestros inicios, nos hemos dedicado a crear productos que
+            reflejen la belleza interior de cada persona. Creemos que la
+            cosmética es un arte y una forma de expresión personal, por eso cada
+            uno de nuestros productos está formulado con los ingredientes más
+            puros y la más alta calidad.
+          </p>
+        </div>
+        <div class="about-image">
+          <img
+            src="https://via.placeholder.com/600x400"
+            alt="Productos de cosmética y perfumes"
+          />
+        </div>
+      </section>
+
+      <section id="ofertas" class="offers section">
+        <h2>Ofertas Exclusivas</h2>
+        <div class="offers-container">
+          <div class="offer-card">
+            <img
+              src="https://via.placeholder.com/400x250"
+              alt="Oferta especial de perfumes"
+            />
+            <h3>Perfumes con 20% de Descuento</h3>
+            <a href="#" class="btn btn-primary">Comprar</a>
+          </div>
+          <div class="offer-card">
+            <img src="https://via.placeholder.com/400x250" alt="Envío gratis" />
+            <h3>Envío Gratis en Pedidos Mayores a $100</h3>
+            <a href="#" class="btn btn-primary">Comprar</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacto" class="contact section">
+        <h2>Contáctanos</h2>
+        <form id="contactForm" class="contact-form">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" required />
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+
+          <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+          <p id="formMessage" class="form-message"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <p>&copy; 2024 Esencia Divina. Todos los derechos reservados.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+        </div>
+      </div>
+    </footer>
+    <div id="whatsapp"></div>
+    <div id="footer"></div>
+  </body>
+  <script src="/Whatsapp/load-whatsapp.js"></script>
+  <script src="/Footer/load-footer.js"></script>
+  <script src="catalogo.js"></script>
+  <script src="../../script.js"></script>
+  <script src="../../load_header.js"></script>
+</html>

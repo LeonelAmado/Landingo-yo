@@ -1,0 +1,343 @@
+/* --- Variables & Reset --- */
+:root {
+  --color-primary: #5c4b51; /* Color principal (marrón oscuro) */
+  --color-secondary: #a491a2; /* Color secundario (malva) */
+  --color-accent: #b08d5b; /* Dorado/Cobre para acentos */
+  --color-text-light: #f5f5f5; /* Texto claro */
+  --color-bg-light: #fff; /* Fondo blanco */
+  --color-bg-dark: #3a3238; /* Fondo oscuro */
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Lato", sans-serif;
+}
+
+/* * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;          ROMPIA EL HEADER DEL HOME
+} */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  background-color: var(--color-bg-light);
+}
+
+.section {
+  padding: 80px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-primary);
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 2.5rem;
+}
+
+/* --- Header --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: var(--color-bg-light);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  position: relative;
+  width: 100%;
+  top: 0;
+  z-index: -1000;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-primary);
+}
+
+.nav {
+  display: none;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--color-primary);
+  margin-left: 30px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--color-accent);
+}
+
+.btn-contacto {
+  background-color: var(--color-accent);
+  color: var(--color-bg-light);
+  padding: 8px 16px;
+  border-radius: 5px;
+}
+
+.hamburger-menu {
+  display: block;
+  cursor: pointer;
+}
+
+.bar {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: var(--color-primary);
+  margin: 5px auto;
+  transition: all 0.3s ease-in-out;
+}
+
+/* --- Hero Section --- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url("https://via.placeholder.com/1500x800") no-repeat center
+    center/cover;
+  text-align: center;
+  color: var(--color-text-light);
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4); /* Overlay más sutil */
+  z-index: -1;
+}
+
+.hero-content h1 {
+  color: #fff;
+  font-size: 3.5rem;
+}
+
+.hero-content p {
+  font-size: 1.4rem;
+  color: #f4f4f4;
+  margin-bottom: 30px;
+  font-family: var(--font-heading);
+}
+
+/* --- Buttons --- */
+.btn {
+  padding: 12px 24px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 700;
+  display: inline-block;
+  transition: transform 0.3s, background-color 0.3s;
+  text-transform: uppercase;
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  transform: translateY(-5px);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-accent);
+  color: var(--color-bg-light);
+}
+
+/* --- Products Section --- */
+.products-grid {
+  display: grid;
+  gap: 40px;
+  text-align: center;
+}
+
+.product-card {
+  background-color: var(--color-bg-light);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.3s;
+}
+
+.product-card:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.product-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.price {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--color-accent);
+  margin-bottom: 10px;
+}
+
+/* --- About Section --- */
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  background-color: var(--color-bg-light);
+}
+
+.about-content h2 {
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.about-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Offers Section --- */
+.offers {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-light);
+}
+
+.offers h2 {
+  color: #fff;
+}
+
+.offers-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.offer-card {
+  text-align: center;
+}
+
+.offer-card img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.offer-card h3 {
+  color: #fff;
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+/* --- Contact Section --- */
+.contact {
+  background-color: var(--color-bg-light);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-form label {
+  margin-top: 15px;
+  font-weight: 700;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-top: 5px;
+}
+
+/* --- Footer --- */
+.footer {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-light);
+  padding: 25px;
+  text-align: center;
+}
+
+.social-links a {
+  color: var(--color-text-light);
+  margin: 0 10px;
+  font-size: 1.5rem;
+  transition: color 0.3s;
+}
+
+.social-links a:hover {
+  color: var(--color-accent);
+}
+
+/* --- Media Queries --- */
+@media (min-width: 768px) {
+  .nav {
+    display: flex;
+  }
+
+  .hamburger-menu {
+    display: none;
+  }
+
+  h1 {
+    font-size: 4rem;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .about-content h2,
+  .about-content p {
+    text-align: left;
+  }
+
+  .about {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .offers-container {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
