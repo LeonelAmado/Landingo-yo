@@ -1,0 +1,840 @@
+/* --- CSS Variables & General Styles --- */
+:root {
+  --primary-color: #34495e; /* Dark gray for main text */
+  --secondary-color: #f39c12; /* Orange for accents */
+  --background-color: #ecf0f1; /* Light gray */
+  --header-footer-color: #ffffff; /* White */
+  --font-family: "Montserrat", sans-serif;
+}
+
+body {
+  background: linear-gradient(to right, #34495e 0%, #f39c12 100%);
+  margin: 0;
+  padding: 0;
+  background-color: var(--background-color);
+  color: var(--primary-color);
+  line-height: 1.6;
+  overflow-x: hidden; /* Prevents horizontal scrollbar */
+}
+.fondo {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  height: auto;
+  width: 50%;
+  z-index: -1;
+  filter: blur(4px);
+  box-shadow: 100px -100px 200px 50px rgba(0, 0, 0, 0.493);
+}
+/* /////////////////////////////////////////////////////////////////////////// --- Header & Navigation --- */
+.header-landingo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+  background-color: var(--header-footer-color);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: sticky; /* Makes the header stick to the top */
+  top: 0;
+  z-index: 1000;
+  height: 40px;
+}
+
+.logo-landingo {
+  height: 150px;
+  filter: drop-shadow(0 0 12px var(--primary-color));
+  transition: transform 0.2s;
+}
+.logo-landingo:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 12px var(--secondary-color));
+}
+
+.nav-header-landingo {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-btn-landingo {
+  text-decoration: none;
+  color: var(--primary-color);
+  font-weight: 600;
+  background: rgba(52, 73, 94, 0.08);
+  padding: 7px 18px;
+  border-radius: 18px;
+  border: none;
+  margin: 0 6px;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 8px rgba(52, 73, 94, 0.08);
+  transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+}
+
+.nav-btn-landingo:hover {
+  background: linear-gradient(
+    to bottom,
+    rgba(243, 156, 18, 0.18) 0%,
+    rgba(52, 73, 94, 0.22) 100%
+  );
+  color: var(--secondary-color);
+  transform: scale(1.08);
+  box-shadow: 0 4px 16px rgba(243, 156, 18, 0.18);
+}
+/* --- Contenedor del menú desplegable --- */
+.dropdown {
+  position: relative; /* Esencial para posicionar el menú */
+  display: flex;
+}
+
+/* --- El menú desplegable en sí --- */
+.dropdown-content {
+  display: none; /* Oculto por defecto */
+  position: absolute;
+  left: 0;
+  top: 100%; /* Posiciona el menú justo debajo del botón */
+  min-width: 160px;
+  background-color: #f9f9f9;
+  box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+  z-index: 9999; /* Muy alto para estar sobre el carrusel y otros elementos */
+  border-radius: 5px;
+  overflow: hidden;
+}
+.dropdown.open .dropdown-content {
+  display: block;
+}
+
+.dropdown-content a {
+  color: var(--primary-color);
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  transition: background-color 0.3s;
+}
+
+.dropdown-content a:hover {
+  background-color: #ecf0f1;
+  color: var(--secondary-color);
+}
+/* //////////////////////////////////////////////////////////////////////////////////////////////////// MAIN */
+.main-container {
+  display: grid;
+  grid-template-rows: 1fr 1fr 1fr;
+}
+/* --- Main Sections: Full-Screen Layout --- */
+.full-screen-section {
+  background-color: transparent;
+  min-height: 100vh; /* Ensures section takes full viewport height */
+  width: 100vw; /* Prevents overflow on mobile */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  box-sizing: border-box; /* Includes padding in total dimensions */
+}
+
+/* ////////////////////////////////////////////////////////////////////* --- La sección hero de pantalla completa --- */
+.hero-section {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden; /* Oculta el contenido que se desborde */
+  box-shadow: 0 40px 40px black;
+}
+
+/* ////////////////////////////////////////////////////////////////////////////////////////////* --- Contenedor del carrusel --- */
+.carousel-wrapper {
+  display: flex;
+  position: relative;
+  width: 100vw;
+  height: auto;
+}
+
+/* --- Contenedor de las imágenes --- */
+.carousel-images {
+  display: flex;
+  width: auto; /* El ancho total es 3 veces 100% para 3 imágenes */
+  height: 100vh;
+  transition: transform 0.5s ease-in-out; /* Transición para el efecto de deslizamiento */
+}
+
+/* --- Estilos para cada imagen --- */
+.carousel-image {
+  width: 100vw; /* Cada imagen ocupa el 100% del ancho de la vista */
+  height: auto; /* La altura se ajusta automáticamente */
+  object-fit: cover; /* Asegura que la imagen cubra todo el espacio sin distorsionarse */
+}
+
+/* --- Botones de navegación --- */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary-color);
+  background: rgba(52, 73, 94, 0.08);
+  border: none;
+  padding: 1rem;
+  font-size: 2rem;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.prev-btn {
+  left: 2rem;
+}
+
+.next-btn {
+  right: 2rem;
+}
+.carousel-btn {
+  color: var(--primary-color);
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  border: none;
+  width: 64px;
+  height: 64px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(52, 73, 94, 0.12);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.carousel-btn:hover {
+  background: linear-gradient(
+    to bottom,
+    rgba(243, 156, 18, 0.7) 0%,
+    rgba(52, 73, 94, 0.7) 100%
+  );
+  color: var(--secondary-color);
+  transform: scale(1.08);
+  box-shadow: 0 4px 16px rgba(243, 156, 18, 0.18);
+}
+/* ////////////////////////////////////////////////////////////////////////////* Contenedor principal de la sección QUE */
+
+/* ////////////////////////////////////////////////////////////////////////////* Contenedor principal de la sección Nosotros */
+.que-image {
+  margin: 40px;
+  padding: 20px;
+  width: 50%;
+  border-radius: 4px;
+}
+.que h2,
+.que h3 {
+  color: #fff !important;
+  text-shadow: 0 14px 24px rgba(0, 0, 0, 1),
+    /* sombra difusa y oscura */ 0 1px 0 #000; /* sombra dura para contraste */
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: initial !important;
+}
+
+.que p,
+.que span,
+.que .gradiente {
+  background: linear-gradient(to right, #f39c12, #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.que {
+  display: flex;
+  flex-direction: row;
+  align-content: flex-start;
+  align-items: center;
+  width: 90%;
+  box-shadow: 0 40px 40px black;
+  border-radius: 4px;
+  margin: 40px;
+  padding: 20px;
+}
+.que-hacemos {
+  margin: 40px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  padding: 5%;
+}
+.que-intro {
+}
+
+.servicios {
+}
+.service-item {
+}
+
+/* full-screen-section two-column-section */
+/* //////////////////////////////////////////////////////////////////////////// COMO HACEMOS */
+/* Aplica a los h3 dentro de la sección Nosotros */
+/* .como-image {
+  width: 90%;
+  border-radius: 4px;
+  margin: 40px;
+  padding: 20px;
+}
+.como h2,
+.como h3 {
+  color: #fff !important;
+  text-shadow: 0 14px 24px rgba(0, 0, 0, 1), */
+/* sombra difusa y oscura */ /* sombra dura para contraste */
+/* font-weight: 700;
+  letter-spacing: 1px;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: initial !important;
+}
+
+.como p,
+.como span,
+.como .gradiente {
+  background: linear-gradient(to right, #f39c12, #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.como {
+  display: flex;
+  flex-direction: column;
+  align-content: flex-start;
+  align-items: center;
+  width: 90%;
+  box-shadow: 0 40px 40px black;
+  border-radius: 4px;
+  margin: 40px;
+  padding: 20px;
+}
+.como-hacemos {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+
+  width: 90%;
+  margin: 40px;
+  padding: 20px;
+}
+.como-intro {
+  width: 40%;
+} */
+
+#nosotros h2,
+#nosotros h3 {
+  color: #fff !important;
+  text-shadow: 0 14px 24px rgba(0, 0, 0, 1);
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: initial !important;
+}
+#nosotros {
+  display: flex;
+  flex-direction: column;
+  align-content: flex-start;
+  align-items: center;
+  width: 90%;
+  box-shadow: 0 40px 40px black;
+  border-radius: 4px;
+  margin: 40px;
+  padding: 20px;
+}
+#nosotros p,
+#nosotros span,
+#nosotros .gradiente {
+  background: linear-gradient(to right, #f39c12, #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.about-content-wrapper {
+  background-color: transparent;
+  display: grid;
+  justify-content: center;
+  align-content: center;
+  grid-template-rows: auto auto 1fr;
+  gap: 40px;
+  max-width: 100vw; /* Ancho máximo para el contenido */
+  margin: 0 auto; /* Centra el contenedor en la página */
+  height: 100%; /* Ocupa el 100% de la altura de la sección padre (100vh) */
+  padding: 0;
+  text-align: center;
+  margin-left: 100px;
+  margin-right: 100px;
+}
+.about-intro {
+  background: linear-gradient(to right, #34495e 0%, #f39c12 100%);
+  color: var(--primary-color);
+  padding: 30px;
+  border-radius: 30px;
+  border: none;
+  box-shadow: 0 4px 8px rgb(0, 0, 0, 0.5);
+}
+
+.team-member {
+  display: flex;
+  align-items: flex-start; /* Alinea arriba, no al centro */
+  background: linear-gradient(to right, #34495e 0%, #f39c12 100%);
+  color: var(--primary-color);
+  padding: 20px;
+  border-radius: 30px;
+  border: none;
+  box-shadow: 0 4px 8px rgb(0, 0, 0, 0.5);
+  gap: 2rem; /* Espacio entre imagen y texto */
+}
+
+.team-member .profile-img {
+  flex-shrink: 0; /* No se achica nunca */
+  width: 150px;
+  height: 150px;
+  margin-bottom: 0; /* Elimina el margin-bottom para que quede alineado arriba */
+  margin-right: 2rem;
+  object-fit: cover;
+  border-radius: 50%;
+}
+/* Contenedor de los perfiles */
+.team-profile-container {
+  display: grid;
+  grid-template-columns: 1fr; /* Una columna por defecto (móvil) */
+  gap: 40px;
+  margin-top: 40px;
+}
+/* Media Query para Escritorio */
+@media (min-width: 768px) {
+  .team-profile-container {
+    grid-template-columns: repeat(2, 1fr); /* Dos columnas en desktop */
+  }
+}
+
+/* Estilos de la imagen de perfil (se mantienen como están) */
+.profile-img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border: 4px solid var(--secondary-color);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  z-index: 2;
+  cursor: pointer;
+}
+
+.profile-img.enlarged {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1.8);
+  width: 400px;
+  height: 400px;
+  max-width: 90vw;
+  max-height: 90vh;
+  border-radius: 50%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  background: #fff;
+  z-index: 9999;
+}
+.profile-img.enlarged::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 9998;
+}
+.profile-img:hover {
+  transform: scale(2);
+  box-shadow: 0 4px 16px rgba(243, 156, 18, 0.18);
+}
+
+@media (min-width: 768px) {
+  .team-profile-container {
+    grid-template-columns: repeat(2, 1fr); /* Dos columnas en desktop */
+  }
+}
+/* ///////////////////////////////////////////////////////////////////* --- Sección de Contacto (aprovechando 100vw y 100vh) --- */
+.contact h2,
+.contact h3 {
+  color: #fff !important;
+  text-shadow: 0 14px 24px rgba(0, 0, 0, 1);
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: initial !important;
+}
+#nosotros {
+  display: flex;
+  flex-direction: column;
+  align-content: flex-start;
+  align-items: center;
+  width: 90%;
+  box-shadow: 0 40px 40px black;
+  border-radius: 4px;
+  margin: 40px;
+  padding: 20px;
+}
+.contact p,
+.contact span,
+.contact .gradiente {
+  background: linear-gradient(to right, #f39c12, #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.contact {
+  max-width: 100vw; /* Ancho máximo para el contenido */
+  margin: 0 auto; /* Centra el contenedor en la página */
+  height: 100%; /* Ocupa el 100% de la altura de la sección padre (100vh) */
+  padding: 0;
+  text-align: center;
+  margin-left: 100px;
+  margin-right: 100px;
+}
+
+.contact-container {
+  text-align: center;
+  max-width: 600px; /* Ancho máximo para que el formulario no se extienda demasiado */
+  height: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.contact-subtitle {
+  margin-bottom: 2rem;
+  color: #666;
+  max-width: 400px;
+}
+
+/* --- Estilos del Formulario --- */
+.contact-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.contact-form label {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--color-primary);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 5px rgba(0, 119, 182, 0.3);
+}
+
+.contact-form textarea {
+  resize: vertical; /* Permite al usuario redimensionar la altura */
+}
+
+.contact-form .btn-primary {
+  margin-top: 1rem;
+  background: rgba(52, 73, 94, 0.08);
+  color: var(--primary-color);
+  border: none;
+  border-radius: 18px;
+  padding: 0.8rem 2.2rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(52, 73, 94, 0.08);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.contact-form .btn-primary:hover,
+.contact-form .btn-primary:focus {
+  background: linear-gradient(
+    to bottom,
+    rgba(243, 156, 18, 0.18) 0%,
+    rgba(52, 73, 94, 0.22) 100%
+  );
+  color: var(--secondary-color);
+  transform: scale(1.08);
+  box-shadow: 0 4px 16px rgba(243, 156, 18, 0.18);
+}
+
+.form-message {
+  margin-top: 1rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* --- Footer --- */
+.footer {
+  text-align: center;
+  padding: 2rem 0;
+  background-color: var(--header-footer-color);
+  color: var(--primary-color);
+  border-top: 1px solid #ccc;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+  .header-landingo {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 1rem;
+    gap: 0.5rem;
+  }
+
+  .nav-header-landingo {
+    margin-top: 1rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .nav-btn-landingo {
+    width: 100%;
+    justify-content: flex-start;
+    font-size: 1rem;
+    margin: 2px 0;
+  }
+
+  .two-column-section {
+    grid-template-columns: 1fr; /* Stacks columns vertically on mobile */
+    gap: 1rem;
+  }
+}
+
+/* --- Botones sociales del equipo --- */
+.team-social-links {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+.team-social-btn {
+  font-size: 0.95rem;
+  padding: 7px 18px;
+  border-radius: 18px;
+  border: none;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(52, 73, 94, 0.08);
+  transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.team-social-btn.linkedin {
+  background: #0077b5;
+  color: #fff;
+}
+.team-social-btn.instagram {
+  background: #e4405f;
+  color: #fff;
+}
+.team-social-btn.portfolio {
+  background: var(--secondary-color);
+  color: #fff;
+}
+.team-social-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 16px rgba(243, 156, 18, 0.18);
+  filter: brightness(1.1);
+}
+
+/* /////////////////////////////////////////////////////////////////////////// BOTON SUBIR */
+
+.btn-subir {
+  color: var(--primary-color);
+  background: rgba(255, 255, 255, 0.8);
+  border: none;
+  border-radius: 25px;
+  width: 120px;
+  height: 60px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  box-shadow: 0 4px 16px #666;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  right: 120px;
+  bottom: 20px;
+}
+
+.btn-subir:hover {
+  background: linear-gradient(
+    to bottom,
+    rgba(243, 156, 18, 0.7) 0%,
+    rgba(52, 73, 94, 0.7) 100%
+  );
+  color: var(--secondary-color);
+  transform: scale(1.08) translateY(-8px);
+  box-shadow: 0 4px 16px rgba(243, 156, 18, 0.18);
+}
+/* Contenedor del botón */
+.whatsapp-btn-container {
+  /* Posicionamiento fijo en la esquina inferior derecha */
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000; /* Asegura que esté por encima de otros elementos */
+}
+
+/* Estilo del botón (el enlace en sí) */
+.whatsapp-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80px; /* Tamaño del círculo */
+  height: 80px;
+  border-radius: 50%;
+  background-color: #25d366; /* Color oficial de WhatsApp */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Efecto al pasar el mouse */
+.whatsapp-btn:hover {
+  transform: scale(1.1); /* Hace que el botón se agrande un poco */
+}
+
+/* Estilo del icono (la imagen dentro del botón) */
+.whatsapp-btn img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+/* //////////////////////////////////////////////////////////////////////////// QUE HACEMOS */
+/* Aplica a los h3 dentro de la sección Nosotros */
+.que-image {
+  margin: 40px;
+  padding: 20px;
+  width: 50%;
+  border-radius: 4px;
+}
+.que h2,
+.que h3 {
+  color: #fff !important;
+  text-shadow: 0 14px 24px rgba(0, 0, 0, 1),
+    /* sombra difusa y oscura */ 0 1px 0 #000; /* sombra dura para contraste */
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: initial !important;
+}
+
+.que p,
+.que span,
+.que .gradiente {
+  background: linear-gradient(to right, #f39c12, #ffffff);
+  -webkit-background-clip: text;
+  background-clip: text; /* <-- propiedad estándar */
+  -webkit-text-fill-color: transparent;
+}
+
+.que {
+  display: flex;
+  flex-direction: row;
+  align-content: flex-start;
+  align-items: center;
+  width: 90%;
+  box-shadow: 0 40px 40px black;
+  border-radius: 4px;
+  margin: 40px;
+  padding: 20px;
+}
+.que-hacemos {
+  margin: 40px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  padding: 5%;
+}
+.que-intro {
+}
+
+.servicios {
+}
+.service-item {
+}
+
+/* full-screen-section two-column-section */
+/* //////////////////////////////////////////////////////////////////////////// COMO HACEMOS */
+/* Aplica a los h3 dentro de la sección Nosotros */
+.como-image {
+  width: 90%;
+  border-radius: 4px;
+  margin: 40px;
+  padding: 20px;
+}
+.como h2,
+.como h3 {
+  color: #fff !important;
+  text-shadow: 0 14px 24px rgba(0, 0, 0, 1),
+    /* sombra difusa y oscura */ 0 1px 0 #000; /* sombra dura para contraste */
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: initial !important;
+}
+
+.como p,
+.como span,
+.como .gradiente {
+  background: linear-gradient(to right, #f39c12, #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.como {
+  display: flex;
+  flex-direction: column;
+  align-content: flex-start;
+  align-items: center;
+  width: 90%;
+  box-shadow: 0 40px 40px black;
+  border-radius: 4px;
+  margin: 40px;
+  padding: 20px;
+}
+.como-hacemos {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+
+  width: 90%;
+  margin: 40px;
+  padding: 20px;
+}
+.como-intro {
+  width: 40%;
+}

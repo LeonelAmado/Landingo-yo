@@ -1,0 +1,363 @@
+/* Variables de Color - Puedes ajustarlas a la paleta de Amado's */
+:root {
+  --primary-color: #2c3e50; /* Azul oscuro para texto principal/elementos */
+  --secondary-color: #f39c12; /* Naranja para acentos/botones */
+  --background-light: #ecf0f1; /* Gris claro para fondos */
+  --sidebar-bg: #34495e; /* Azul más oscuro para sidebar */
+  --sidebar-text: #ecf0f1; /* Texto claro para sidebar */
+  --hover-color: #e67e22; /* Naranja oscuro para hover */
+  --border-color: #dcdcdc; /* Color de borde */
+  --success-color: #27ae60; /* Verde para éxito */
+  --error-color: #e74c3c; /* Rojo para errores */
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background-light);
+  color: var(--primary-color);
+}
+
+/* Header */
+.admin-header {
+  background-color: var(--primary-color);
+  color: #fff;
+  padding: 15px 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  z-index: -1000; /* Asegura que esté al frente */
+  position: relative;
+  top: 0;
+}
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px; /* Ancho máximo para el contenido */
+  margin: 0 auto;
+}
+
+.admin-header h1 {
+  margin: 0;
+  font-size: 1.8em;
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.5em;
+  cursor: pointer;
+  display: none; /* Oculto por defecto en desktop */
+}
+
+/* Contenedor Principal (Sidebar + Contenido) */
+.admin-container {
+  display: flex;
+  min-height: calc(
+    100vh - 60px
+  ); /* Ajusta para que ocupe el resto de la altura de la ventana (asumiendo header de 60px) */
+}
+
+/* Sidebar de Navegación */
+.sidebar {
+  width: 250px;
+  background-color: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  padding-top: 20px;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0; /* Evita que el sidebar se encoja */
+  transition: width 0.3s ease;
+  overflow-y: auto; /* Permite scroll si hay muchos ítems */
+}
+
+.sidebar nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar nav ul li {
+  margin-bottom: 5px;
+}
+
+/* Ocultar elementos de navegación "hidden" */
+.sidebar nav ul li .nav-item.hidden {
+  display: none;
+}
+
+.sidebar nav ul li .nav-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  font-size: 1.1em;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  gap: 10px; /* Espacio entre icono y texto */
+}
+
+.sidebar nav ul li .nav-item i {
+  font-size: 1.2em;
+  width: 25px; /* Ancho fijo para iconos */
+  text-align: center;
+}
+
+.sidebar nav ul li .nav-item:hover,
+.sidebar nav ul li .nav-item.active {
+  background-color: var(--secondary-color);
+  color: #fff; /* Asegura que el texto siga blanco o claro */
+}
+
+/* Área de Contenido Principal */
+.content-area {
+  flex-grow: 1; /* Ocupa el espacio restante */
+  padding: 20px;
+  max-width: 950px; /* Limita el ancho del contenido para mejor lectura */
+  margin: 0 auto; /* Centra el contenido */
+  overflow-y: auto; /* Permite scroll si la sección es muy larga */
+}
+
+.admin-section {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px; /* Espacio entre secciones si se muestran todas (desktop oculta) */
+  display: none; /* Oculto por defecto, JS mostrará el activo */
+}
+
+/* Ocultar secciones con la clase "hidden" */
+.admin-section.hidden {
+  display: none !important; /* !important para asegurar que prevalece */
+}
+
+.admin-section.active {
+  display: block; /* Muestra la sección activa */
+}
+
+.admin-section h2 {
+  color: var(--primary-color);
+  margin-top: 0;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-section h2 i {
+  color: var(--secondary-color);
+}
+
+.section-content {
+  /* Estilos para el contenido dentro de cada sección */
+  line-height: 1.6;
+  color: #555;
+}
+
+/* Estilos de botones generales para la administración */
+.btn-primary {
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background-color 0.3s ease;
+  margin-top: 10px; /* Espacio superior */
+}
+
+.btn-primary:hover {
+  background-color: #1a242f; /* Un tono más oscuro */
+}
+
+.btn-secondary {
+  /* Para botones de acción como "Eliminar" */
+  background-color: #6c757d; /* Gris */
+  color: #fff;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9em;
+  transition: background-color 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+}
+
+.btn-delete {
+  /* Específico para eliminar */
+  background-color: var(--error-color);
+  color: #fff;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9em;
+  transition: background-color 0.3s ease;
+}
+
+.btn-delete:hover {
+  background-color: #c0392b;
+}
+
+.btn-link {
+  background-color: var(--secondary-color);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 1em;
+  transition: background-color 0.3s ease;
+}
+
+.btn-link:hover {
+  background-color: var(--hover-color);
+}
+
+/* Estilos para formularios (reutilizando conceptos de calculadoras anteriores) */
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="time"],
+.form-group input[type="date"], /* Agregado para input type="date" */
+.form-group select,
+.form-group textarea {
+  width: calc(100% - 22px); /* Ajuste para padding */
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  box-sizing: border-box; /* Incluye padding y borde en el ancho total */
+}
+
+.form-actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.result-display {
+  background-color: #e8f5e9; /* Light green background */
+  border: 1px solid #c8e6c9; /* Green border */
+  padding: 15px;
+  margin-top: 20px;
+  border-radius: 5px;
+  color: #2e7d32; /* Dark green text */
+  font-size: 1.1em;
+}
+
+.result-display p {
+  margin: 5px 0;
+}
+
+.result-display strong {
+  color: var(--primary-color);
+}
+
+/* Estilos para tablas de datos */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: 0.9em; /* Ligeramente más pequeño para tablas */
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid var(--border-color);
+  padding: 10px;
+  text-align: left;
+}
+
+.data-table th {
+  background-color: var(--primary-color);
+  color: #fff;
+  font-weight: bold;
+}
+
+.data-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.data-table tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* Responsividad de tabla para pantallas pequeñas */
+.table-responsive {
+  overflow-x: auto; /* Permite scroll horizontal en la tabla si es muy ancha */
+  -webkit-overflow-scrolling: touch; /* Mejora el scroll en iOS */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .admin-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    padding-top: 0;
+    box-shadow: none;
+    position: relative; /* Cambia a relativo para que fluya con el contenido */
+    overflow-y: visible; /* Asegura que el menú no tenga scroll propio si es visible */
+  }
+
+  .sidebar nav {
+    display: none; /* Oculto por defecto en mobile */
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+  }
+
+  .sidebar.active nav {
+    display: block; /* Muestra la navegación cuando el sidebar está activo */
+    max-height: 500px; /* Altura máxima para mostrar el menú, ajustar si es necesario */
+  }
+
+  .menu-toggle {
+    display: block; /* Muestra el botón de hamburguesa en mobile */
+  }
+
+  .admin-header h1 {
+    font-size: 1.5em;
+  }
+
+  .sidebar nav ul li .nav-item {
+    padding: 10px 15px;
+    font-size: 1em;
+    justify-content: center; /* Centra los items en mobile */
+  }
+
+  .content-area {
+    padding: 15px;
+    margin-top: 20px; /* Espacio entre el menú y el contenido */
+  }
+
+  .admin-section {
+    padding: 20px;
+  }
+
+  /* Ocultar secciones con la clase "hidden" también en mobile, pero solo si el menú no está activo */
+  .admin-section.hidden {
+    display: none !important;
+  }
+}

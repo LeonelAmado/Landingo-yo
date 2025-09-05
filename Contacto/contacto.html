@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contacto</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <div id="header"></div>
+    <!-- ////////////////////////////////////////////////////////////////////////////////////// HEADER -->
+
+    <!-- CONTACT SECTION -------------------------------------------------------------- -->
+    <section id="contacto" class="full-screen-section contact">
+      <div class="contact-container">
+        <h2>Hablemos de tu Negocio</h2>
+        <p class="contact-subtitle">
+          Completa el formulario y nos pondremos en contacto contigo en menos de
+          24 horas.
+        </p>
+
+        <form id="contactForm" class="contact-form">
+          <div class="form-group">
+            <label for="nombre">Nombre completo</label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              placeholder="Ingresa tu nombre"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Ingresa tu email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="asunto">Asunto</label>
+            <input
+              type="text"
+              id="asunto"
+              name="asunto"
+              placeholder="Ej: Cotización para una web de catálogo"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="mensaje">Mensaje</label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              rows="5"
+              placeholder="Cuéntanos sobre tu proyecto"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+          <p id="formMessage" class="form-message"></p>
+        </form>
+      </div>
+    </section>
+    <div id="whatsapp"></div>
+    <div id="footer"></div>
+  </body>
+  <script src="/Whatsapp/load-whatsapp.js"></script>
+  <script src="/Footer/load-footer.js"></script>
+  <script src="../script.js"></script>
+  <script src="../load_header.js"></script>
+</html>

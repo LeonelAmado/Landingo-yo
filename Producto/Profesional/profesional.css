@@ -1,0 +1,336 @@
+/* --- Variables & Reset --- */
+:root {
+  --color-primary: #1a496b;
+  --color-secondary: #0077b6;
+  --color-accent: #f0c808;
+  --color-text-dark: #333;
+  --color-text-light: #f4f4f4;
+  --color-bg-light: #f9f9f9;
+  --color-bg-dark: #2c3e50;
+  --font-heading: "Montserrat", sans-serif;
+  --font-body: "Roboto", sans-serif;
+}
+
+/* * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;          ROMPIA EL HEADER DEL HOME
+} */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.section {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-primary);
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 2.5rem;
+}
+
+/* --- Header --- */
+.header-profesional {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: relative;
+  width: 100%;
+  top: 0;
+  z-index: -1000;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-primary);
+}
+
+.nav {
+  display: none; /* Oculto en móviles por defecto */
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--color-text-dark);
+  margin-left: 20px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--color-secondary);
+}
+
+.btn-contacto {
+  background-color: var(--color-accent);
+  color: var(--color-text-dark);
+  padding: 8px 16px;
+  border-radius: 5px;
+}
+
+.hamburger-menu {
+  display: block;
+  cursor: pointer;
+}
+
+.bar {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: var(--color-text-dark);
+  margin: 5px auto;
+  transition: all 0.3s ease-in-out;
+}
+
+/* --- Hero Section --- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url("https://via.placeholder.com/1500x800") no-repeat center
+    center/cover;
+  text-align: center;
+  color: var(--color-text-light);
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: -1;
+}
+
+.hero-content h1 {
+  color: #fff;
+  font-size: 2.5rem;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  color: #f4f4f4;
+  margin-bottom: 30px;
+}
+
+/* --- Buttons --- */
+.btn {
+  padding: 12px 24px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 700;
+  display: inline-block;
+  transition: transform 0.3s;
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: var(--color-text-dark);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+/* --- Services Section --- */
+.services {
+  background-color: var(--color-bg-light);
+}
+
+.services-grid {
+  display: grid;
+  gap: 30px;
+}
+
+.service-card {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+}
+
+.service-card i {
+  font-size: 3rem;
+  color: var(--color-secondary);
+  margin-bottom: 15px;
+}
+
+/* --- About Section --- */
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.about-content h2 {
+  text-align: left;
+}
+
+.about-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* --- Team Section --- */
+.team {
+  background-color: var(--color-bg-light);
+}
+
+.team-grid {
+  display: grid;
+  gap: 30px;
+  text-align: center;
+}
+
+.team-member img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--color-accent);
+}
+
+/* --- Contact Section --- */
+.contact {
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+}
+
+.contact h2,
+.contact-info h3 {
+  color: #fff;
+}
+
+.contact-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.contact-info p i {
+  color: var(--color-accent);
+  margin-right: 10px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form label {
+  margin-top: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  margin-top: 5px;
+}
+
+.form-message {
+  margin-top: 10px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* --- Footer --- */
+.footer {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-light);
+  padding: 20px;
+  text-align: center;
+}
+
+.social-links a {
+  color: var(--color-text-light);
+  margin: 0 10px;
+  font-size: 1.5rem;
+  transition: color 0.3s;
+}
+
+.social-links a:hover {
+  color: var(--color-accent);
+}
+
+/* --- Media Queries --- */
+@media (min-width: 768px) {
+  .nav {
+    display: flex;
+  }
+
+  .hamburger-menu {
+    display: none;
+  }
+
+  h1 {
+    font-size: 3.5rem;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-content {
+    text-align: left;
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .contact-container {
+    flex-direction: row;
+    gap: 80px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .about {
+    flex-direction: row;
+  }
+}

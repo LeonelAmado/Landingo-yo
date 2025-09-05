@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amado's - Panel Administrativo</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="./funcional.css" />
+    <link
+      href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="header"></div>
+    <!-- -------------------------------------------------------------- -->
+    <header class="admin-header">
+      <div class="header-content">
+        <h1>Amado's - Gestión Interna</h1>
+        <button id="mobile-menu-toggle" class="menu-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="admin-container">
+      <aside class="sidebar" id="sidebar">
+        <nav>
+          <ul>
+            <li>
+              <a
+                href="#asistencia"
+                data-section="asistencia"
+                class="nav-item active"
+                ><i class="fas fa-user-check"></i> Asistencia</a
+              >
+            </li>
+            <li>
+              <a href="#proyectos" data-section="proyectos" class="nav-item"
+                ><i class="fas fa-hard-hat"></i> Proyectos y Pagos</a
+              >
+            </li>
+            <li>
+              <a
+                href="#presupuestos"
+                data-section="presupuestos"
+                class="nav-item"
+                ><i class="fas fa-calculator"></i> Costos y Presupuestos</a
+              >
+            </li>
+            <li>
+              <a href="#materiales" data-section="materiales" class="nav-item"
+                ><i class="fas fa-boxes"></i> Materiales por Comprar</a
+              >
+            </li>
+            <li>
+              <a
+                href="#flujo-financiero"
+                data-section="flujo-financiero"
+                class="nav-item"
+                ><i class="fas fa-cash-register"></i> Flujo Financiero</a
+              >
+            </li>
+            <li>
+              <a
+                href="#contabilidad"
+                data-section="contabilidad"
+                class="nav-item"
+                ><i class="fas fa-book"></i> Contabilidad (Excel)</a
+              >
+            </li>
+            <li>
+              <a
+                href="#costos-fijos"
+                data-section="costos-fijos"
+                class="nav-item"
+                ><i class="fas fa-dollar-sign"></i> Config. Costos Fijos</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content-area" id="content-area">
+        <section id="asistencia" class="admin-section active">
+          <h2><i class="fas fa-user-check"></i> Gestión de Asistencia</h2>
+          <div class="section-content">
+            <div class="form-group">
+              <label for="asistenciaFecha">Fecha:</label>
+              <input
+                type="date"
+                id="asistenciaFecha"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="asistenciaEmpleado">Empleado:</label>
+              <select
+                id="asistenciaEmpleado"
+                class="form-control"
+                required
+              ></select>
+            </div>
+            <div class="form-group">
+              <label for="asistenciaHoraEntrada">Hora de Entrada:</label>
+              <input
+                type="time"
+                id="asistenciaHoraEntrada"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="asistenciaHoraSalida">Hora de Salida:</label>
+              <input
+                type="time"
+                id="asistenciaHoraSalida"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="asistenciaEstado">Estado:</label>
+              <select id="asistenciaEstado" class="form-control" required>
+                <option value="Presente">Presente</option>
+                <option value="Ausente">Ausente</option>
+                <option value="Demora">Demora</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="asistenciaComentarios">Comentarios:</label>
+              <textarea
+                id="asistenciaComentarios"
+                class="form-control"
+                rows="3"
+              ></textarea>
+            </div>
+            <button id="guardarAsistenciaBtn" class="btn-primary">
+              Guardar Asistencia
+            </button>
+
+            <h3>Registro de Asistencias</h3>
+            <div id="asistenciaTablaContainer" class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Empleado</th>
+                    <th>Entrada</th>
+                    <th>Salida</th>
+                    <th>Horas</th>
+                    <th>Estado</th>
+                    <th>Comentarios</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="asistenciaTablaBody"></tbody>
+              </table>
+            </div>
+
+            <h3>Resumen Semanal de Salarios</h3>
+            <div class="form-group">
+              <label for="resumenSemanalEmpleado">Empleado:</label>
+              <select id="resumenSemanalEmpleado" class="form-control"></select>
+              <label for="resumenSemanalFechaInicio"
+                >Semana desde (Lunes):</label
+              >
+              <input
+                type="date"
+                id="resumenSemanalFechaInicio"
+                class="form-control"
+              />
+            </div>
+            <button id="calcularSalarioSemanalBtn" class="btn-primary">
+              Calcular Salario Semanal
+            </button>
+            <div
+              id="resumenSalario"
+              class="result-display"
+              style="display: none"
+            ></div>
+          </div>
+        </section>
+
+        <section id="proyectos" class="admin-section">
+          <h2><i class="fas fa-hard-hat"></i> Proyectos y Pagos de Clientes</h2>
+          <div class="section-content">
+            <h3>Registrar Nuevo Proyecto</h3>
+            <div class="form-group">
+              <label for="proyectoCliente">Cliente:</label>
+              <input
+                type="text"
+                id="proyectoCliente"
+                class="form-control"
+                placeholder="Nombre del Cliente"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="proyectoMueble">Mueble/Proyecto:</label>
+              <input
+                type="text"
+                id="proyectoMueble"
+                class="form-control"
+                placeholder="Ej. Bajo Mesada y Alacena"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="proyectoFechaEntrega"
+                >Fecha de Entrega Pactada:</label
+              >
+              <input
+                type="date"
+                id="proyectoFechaEntrega"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="proyectoPrecioTotal"
+                >Precio Total del Proyecto ($):</label
+              >
+              <input
+                type="number"
+                id="proyectoPrecioTotal"
+                class="form-control"
+                min="0"
+                step="0.01"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="proyectoSeña">Seña Recibida ($):</label>
+              <input
+                type="number"
+                id="proyectoSeña"
+                class="form-control"
+                min="0"
+                step="0.01"
+                value="0"
+              />
+            </div>
+            <div class="form-group">
+              <label for="proyectoMontoPagado"
+                >Monto Pagado Adicional (aparte de la seña, si aplica)
+                ($):</label
+              >
+              <input
+                type="number"
+                id="proyectoMontoPagado"
+                class="form-control"
+                min="0"
+                step="0.01"
+                value="0"
+              />
+            </div>
+            <div class="form-group">
+              <label for="proyectoVendedor">Vendedor (Empleado):</label>
+              <select
+                id="proyectoVendedor"
+                class="form-control"
+                required
+              ></select>
+            </div>
+            <div class="form-group">
+              <label for="proyectoEstadoEntrega">Estado de Entrega:</label>
+              <select id="proyectoEstadoEntrega" class="form-control">
+                <option value="Pendiente">Pendiente</option>
+                <option value="Entregado">Entregado</option>
+              </select>
+            </div>
+            <button id="guardarProyectoBtn" class="btn-primary">
+              Guardar Proyecto
+            </button>
+
+            <h3>Proyectos Registrados</h3>
+            <div id="proyectosTablaContainer" class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Cliente</th>
+                    <th>Proyecto</th>
+                    <th>Fecha Entrega</th>
+                    <th>Precio Total</th>
+                    <th>Pagado</th>
+                    <th>Adeudado</th>
+                    <th>Vendedor</th>
+                    <th>Comisión Venta</th>
+                    <th>Estado Entrega</th>
+                    <th>Bono Entrega</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="proyectosTablaBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section id="presupuestos" class="admin-section">
+          <h2>
+            <i class="fas fa-calculator"></i> Administración de Costos y
+            Presupuestos
+          </h2>
+          <div class="section-content">
+            <h3>Generar Nuevo Presupuesto</h3>
+            <div class="form-group">
+              <label for="presupuestoNombreProyecto"
+                >Nombre del Mueble/Proyecto:</label
+              >
+              <input
+                type="text"
+                id="presupuestoNombreProyecto"
+                class="form-control"
+                placeholder="Ej. Bajo Mesada Cocina"
+                required
+              />
+            </div>
+
+            <h4>Materiales y Herrajes</h4>
+            <div id="materialesContainer">
+              <div class="material-item">
+                <select class="form-control material-select">
+                  <option value="">Seleccione Material/Herraje</option>
+                </select>
+                <input
+                  type="number"
+                  class="form-control material-cantidad"
+                  min="0"
+                  step="0.01"
+                  placeholder="Cantidad"
+                  value="0"
+                />
+                <span class="material-unidad-display"></span>
+                <span class="material-precio-display" style="font-weight: bold"
+                  >$0.00</span
+                >
+                <button
+                  type="button"
+                  class="btn-delete remove-material-btn"
+                  style="display: none"
+                >
+                  X
+                </button>
+              </div>
+            </div>
+            <button type="button" id="addMaterialBtn" class="btn-secondary">
+              Agregar Otro Material
+            </button>
+            <hr style="margin: 20px 0" />
+
+            <h4>Otros Costos</h4>
+            <div class="form-group">
+              <label for="manoObraManual"
+                >Mano de Obra (Campo Manual - $):</label
+              >
+              <input
+                type="number"
+                id="manoObraManual"
+                class="form-control"
+                min="0"
+                step="0.01"
+                value="0"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="gastosEnvio">Gastos de Envío ($):</label>
+              <input
+                type="number"
+                id="gastosEnvio"
+                class="form-control"
+                min="0"
+                step="0.01"
+                value="0"
+              />
+            </div>
+            <div class="form-group">
+              <label for="otrosGastosPresupuesto"
+                >Otros Gastos Específicos del Proyecto ($):</label
+              >
+              <input
+                type="number"
+                id="otrosGastosPresupuesto"
+                class="form-control"
+                min="0"
+                step="0.01"
+                value="0"
+              />
+            </div>
+
+            <button id="calcularPresupuestoBtn" class="btn-primary">
+              Calcular Presupuesto
+            </button>
+
+            <h3>Resumen del Presupuesto</h3>
+            <div
+              id="presupuestoResult"
+              class="result-display"
+              style="display: none"
+            >
+              <p>Costo Total de Materiales: <strong>$0.00</strong></p>
+              <p>Costo Fijo Prorrateado por Proyecto: <strong>$0.00</strong></p>
+              <p>
+                Total Costos Directos (Materiales + Mano de Obra Manual + Envío
+                + Otros Gastos Proy.): <strong>$0.00</strong>
+              </p>
+              <p>Subtotal antes de Margen y Comisión: <strong>$0.00</strong></p>
+              <p>
+                Costo Neto del Proyecto (Subtotal + Costo Fijo Prorrateado):
+                <strong>$0.00</strong>
+              </p>
+              <hr />
+              <p>
+                Comisión de Venta (${(configComisiones.comisionVenta *
+                100).toFixed(0)}%): <strong>$0.00</strong>
+              </p>
+              <p>
+                <strong
+                  >PRECIO DE VENTA SUGERIDO (Costo Neto + Comisión):
+                  <span style="font-size: 1.2em; color: var(--secondary-color)"
+                    >$0.00</span
+                  ></strong
+                >
+              </p>
+              <hr />
+              <button
+                id="guardarPresupuestoBtn"
+                class="btn-primary"
+                style="background-color: var(--success-color)"
+              >
+                Guardar Presupuesto
+              </button>
+            </div>
+
+            <h3>Historial de Presupuestos</h3>
+            <div id="presupuestosTablaContainer" class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Proyecto</th>
+                    <th>Fecha</th>
+                    <th>Costo Mat.</th>
+                    <th>Mano Obra</th>
+                    <th>Envío</th>
+                    <th>Otros Gastos Proy.</th>
+                    <th>Costo Fijo Prorrateado</th>
+                    <th>Costo Neto</th>
+                    <th>Comisión</th>
+                    <th>Precio Sugerido</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="presupuestosTablaBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section id="materiales" class="admin-section">
+          <h2><i class="fas fa-boxes"></i> Lista de Materiales por Comprar</h2>
+          <div class="section-content">
+            <h3>Registrar Material Pendiente / Aumentar Stock</h3>
+            <div class="form-group">
+              <label for="materialProyectoAsociado"
+                >Proyecto Asociado (Opcional):</label
+              >
+              <select id="materialProyectoAsociado" class="form-control">
+                <option value="">Ningún Proyecto Asociado</option>
+              </select>
+              <small
+                >Asocia este material a un proyecto existente para
+                seguimiento.</small
+              >
+            </div>
+            <div class="form-group">
+              <label for="materialSeleccionar">Material:</label>
+              <select id="materialSeleccionar" class="form-control" required>
+                <option value="">Seleccione Material/Herraje</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="materialCantidad">Cantidad a Comprar:</label>
+              <input
+                type="number"
+                id="materialCantidad"
+                class="form-control"
+                min="0"
+                step="0.01"
+                value="0"
+                required
+              />
+              <span
+                id="materialUnidadDisplay"
+                style="font-weight: bold; margin-left: 10px"
+              ></span>
+            </div>
+            <div class="form-group">
+              <label for="materialProveedor">Proveedor:</label>
+              <input
+                type="text"
+                id="materialProveedor"
+                class="form-control"
+                placeholder="Nombre del Proveedor (Ej. Easy, Sodimac)"
+              />
+            </div>
+            <div class="form-group">
+              <label for="materialPrecioCompra"
+                >Precio de Compra por Unidad ($):</label
+              >
+              <input
+                type="number"
+                id="materialPrecioCompra"
+                class="form-control"
+                min="0"
+                step="0.01"
+                value="0"
+              />
+            </div>
+            <div class="form-group">
+              <label for="materialFechaEstimada"
+                >Fecha Estimada de Recepción (Opcional):</label
+              >
+              <input
+                type="date"
+                id="materialFechaEstimada"
+                class="form-control"
+              />
+            </div>
+            <div class="form-group">
+              <label for="materialEstado">Estado:</label>
+              <select id="materialEstado" class="form-control">
+                <option value="Por pedir">Por pedir</option>
+                <option value="Pedido">Pedido</option>
+                <option value="Recibido">Recibido</option>
+                <option value="Usado">Usado</option>
+                <option value="En stock">
+                  En stock (no asociado a un proyecto específico)
+                </option>
+              </select>
+            </div>
+            <button id="guardarMaterialCompraBtn" class="btn-primary">
+              Guardar Material para Compra / Actualizar Stock
+            </button>
+
+            <h3>Materiales Pendientes y en Stock</h3>
+            <div class="form-group">
+              <label for="filtroEstadoMaterial">Filtrar por Estado:</label>
+              <select id="filtroEstadoMaterial" class="form-control">
+                <option value="Todos">Todos</option>
+                <option value="Por pedir">Por pedir</option>
+                <option value="Pedido">Pedido</option>
+                <option value="Recibido">Recibido</option>
+                <option value="Usado">Usado</option>
+                <option value="En stock">En stock</option>
+              </select>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Proyecto</th>
+                    <th>Material</th>
+                    <th>Cantidad</th>
+                    <th>Proveedor</th>
+                    <th>Precio Unidad</th>
+                    <th>Total Compra</th>
+                    <th>Fecha Estimada</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="materialesCompraTablaBody"></tbody>
+              </table>
+            </div>
+
+            <h3>Stock Actual de Materiales Maestros</h3>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Material</th>
+                    <th>Unidad</th>
+                    <th>Cantidad en Stock</th>
+                    <th>Precio Base Promedio</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="materialesStockTablaBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section id="flujo-financiero" class="admin-section">
+          <h2>
+            <i class="fas fa-cash-register"></i> Flujo Financiero: Ingresos y
+            Egresos
+          </h2>
+          <div class="section-content">
+            <h3>Registrar Movimiento</h3>
+            <div class="form-group">
+              <label for="movimientoTipo">Tipo de Movimiento:</label>
+              <select id="movimientoTipo" class="form-control" required>
+                <option value="Ingreso">Ingreso</option>
+                <option value="Egreso">Egreso</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="movimientoFecha">Fecha:</label>
+              <input
+                type="date"
+                id="movimientoFecha"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="movimientoMonto">Monto ($):</label>
+              <input
+                type="number"
+                id="movimientoMonto"
+                class="form-control"
+                min="0.01"
+                step="0.01"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="movimientoCategoria">Categoría:</label>
+              <select
+                id="movimientoCategoria"
+                class="form-control"
+                required
+              ></select>
+            </div>
+            <div class="form-group">
+              <label for="movimientoProyectoAsociado"
+                >Proyecto Asociado (Solo Ingresos):</label
+              >
+              <select
+                id="movimientoProyectoAsociado"
+                class="form-control"
+                disabled
+              >
+                <option value="">Ningún Proyecto Asociado</option>
+              </select>
+              <small
+                >Solo disponible si el tipo de movimiento es 'Ingreso'.</small
+              >
+            </div>
+            <div class="form-group">
+              <label for="movimientoDescripcion">Descripción:</label>
+              <textarea
+                id="movimientoDescripcion"
+                class="form-control"
+                rows="3"
+                placeholder="Detalle del movimiento"
+              ></textarea>
+            </div>
+            <button id="guardarMovimientoBtn" class="btn-primary">
+              Registrar Movimiento
+            </button>
+
+            <h3>Resumen Financiero</h3>
+            <div
+              id="resumenFinanciero"
+              class="result-display"
+              style="margin-top: 20px"
+            >
+              <p>Total Ingresos: <strong>$0.00</strong></p>
+              <p>Total Egresos: <strong>$0.00</strong></p>
+              <p>Balance Neto: <strong id="balanceNeto">$0.00</strong></p>
+            </div>
+
+            <h3>Historial de Movimientos</h3>
+            <div class="filter-controls" style="margin-bottom: 15px">
+              <label for="filtroMovimientoTipo">Filtrar por Tipo:</label>
+              <select
+                id="filtroMovimientoTipo"
+                class="form-control"
+                style="width: auto; display: inline-block; margin-right: 10px"
+              >
+                <option value="Todos">Todos</option>
+                <option value="Ingreso">Ingreso</option>
+                <option value="Egreso">Egreso</option>
+              </select>
+
+              <label for="filtroMovimientoCategoria"
+                >Filtrar por Categoría:</label
+              >
+              <select
+                id="filtroMovimientoCategoria"
+                class="form-control"
+                style="width: auto; display: inline-block"
+              >
+                <option value="Todos">Todos</option>
+              </select>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Tipo</th>
+                    <th>Categoría</th>
+                    <th>Monto</th>
+                    <th>Proyecto</th>
+                    <th>Descripción</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="movimientosTablaBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section id="contabilidad" class="admin-section">
+          <h2>
+            <i class="fas fa-file-excel"></i> Contabilidad y Exportación de
+            Datos
+          </h2>
+          <div class="section-content">
+            <h3>Exportar Datos a CSV/Excel</h3>
+            <p>
+              Selecciona los tipos de datos que deseas exportar a un archivo CSV
+              (compatible con Excel y otras hojas de cálculo).
+            </p>
+
+            <div class="form-group">
+              <label for="exportDataType"
+                >Seleccione los datos a exportar:</label
+              >
+              <select
+                id="exportDataType"
+                class="form-control"
+                multiple
+                size="6"
+              >
+                <option value="empleados">Empleados</option>
+                <option value="asistencia">Asistencia</option>
+                <option value="proyectos">Proyectos y Pagos</option>
+                <option value="presupuestos">Presupuestos</option>
+                <option value="materiales_maestros">
+                  Materiales (Stock Maestro)
+                </option>
+                <option value="materiales_por_comprar">
+                  Materiales (Pendientes/Recibidos)
+                </option>
+                <option value="flujo_financiero">
+                  Flujo Financiero (Ingresos/Egresos)
+                </option>
+                <option value="costos_fijos">
+                  Configuración de Costos Fijos
+                </option>
+              </select>
+            </div>
+            <button id="exportDataBtn" class="btn-primary">
+              Exportar Datos Seleccionados
+            </button>
+            <a
+              href="https://docs.google.com/spreadsheets/"
+              target="_blank"
+              class="btn-secondary"
+              style="
+                margin-left: 10px;
+                background-color: #4285f4;
+                color: white;
+                border: none;
+              "
+            >
+              <i class="fab fa-google"></i> Abrir Google Sheet Base
+            </a>
+            <div class="form-group" style="margin-top: 30px">
+              <h3>Importar Datos (¡AVANZADO Y CON PRECAUCIÓN!)</h3>
+              <p>
+                Esta función es para cargar datos desde un archivo CSV.
+                <strong style="color: var(--error-color)"
+                  >¡Use con extrema precaución! Puede sobrescribir sus datos
+                  existentes. Se recomienda hacer una exportación de respaldo
+                  antes de importar.</strong
+                >
+              </p>
+              <label for="importFile"
+                >Seleccionar archivo CSV para importar:</label
+              >
+              <input
+                type="file"
+                id="importFile"
+                accept=".csv"
+                class="form-control"
+                style="height: auto; padding: 10px"
+              />
+              <label for="importTarget">Tipo de datos a importar:</label>
+              <select id="importTarget" class="form-control">
+                <option value="">Seleccione el tipo de datos</option>
+                <option value="empleados">Empleados</option>
+                <option value="asistencia">Asistencia</option>
+                <option value="proyectos">Proyectos y Pagos</option>
+                <option value="presupuestos">Presupuestos</option>
+                <option value="materiales_maestros">
+                  Materiales (Stock Maestro)
+                </option>
+                <option value="materiales_por_comprar">
+                  Materiales (Pendientes/Recibidos)
+                </option>
+                <option value="flujo_financiero">
+                  Flujo Financiero (Ingresos/Egresos)
+                </option>
+                <option value="costos_fijos">
+                  Configuración de Costos Fijos
+                </option>
+              </select>
+              <button
+                id="importDataBtn"
+                class="btn-secondary"
+                style="margin-top: 10px"
+              >
+                Importar Datos
+              </button>
+            </div>
+          </div>
+        </section>
+        <section id="costos-fijos" class="admin-section">
+          <h2>
+            <i class="fas fa-dollar-sign"></i> Configuración de Costos Fijos
+            Mensuales
+          </h2>
+          <div class="section-content">
+            <p>
+              Introduce los montos de tus costos fijos mensuales. Estos valores
+              se usarán para prorratear los costos en los presupuestos.
+            </p>
+            <div class="form-group">
+              <label for="costoFijoAlquiler">Alquiler ($):</label>
+              <input
+                type="number"
+                id="costoFijoAlquiler"
+                class="form-control"
+                min="0"
+                step="0.01"
+                value="0"
+              />
+            </div>
+            <div class="form-group">
+              <label for="costoFijoServicios"
+                >Servicios (Luz, Agua, Gas, Internet, etc.) ($):</label
+              >
+              <input
+                type="number"
+                id="costoFijoServicios"
+                class="form-control"
+                min="0"
+                step="0.01"
+                value="0"
+              />
+            </div>
+            <div class="form-group">
+              <label for="costoFijoImpuestos"
+                >Impuestos (Monotributo, Ing. Brutos, etc.) ($):</label
+              >
+              <input
+                type="number"
+                id="costoFijoImpuestos"
+                class="form-control"
+                min="0"
+                step="0.01"
+                value="0"
+              />
+            </div>
+            <div class="form-group">
+              <label for="costoFijoOtros"
+                >Otros Costos Fijos Mensuales ($):</label
+              >
+              <input
+                type="number"
+                id="costoFijoOtros"
+                class="form-control"
+                min="0"
+                step="0.01"
+                value="0"
+              />
+            </div>
+            <button id="guardarCostosFijosBtn" class="btn-primary">
+              Guardar Costos Fijos
+            </button>
+
+            <div
+              id="totalCostosFijos"
+              class="result-display"
+              style="margin-top: 25px"
+            >
+              <p>Total de Costos Fijos Mensuales: <strong>$0.00</strong></p>
+              <p>
+                Costo Fijo Prorrateado por Hora Productiva (basado en
+                ${horasProductivasMensuales} hs/mes): <strong>$0.00</strong>
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="whatsapp"></div>
+    <div id="footer"></div>
+  </body>
+  <script src="/Whatsapp/load-whatsapp.js"></script>
+  <script src="/Footer/load-footer.js"></script>
+  <script src="./funcional.js"></script>
+  <script src="../../script.js"></script>
+  <script src="../../load_header.js"></script>
+</html>

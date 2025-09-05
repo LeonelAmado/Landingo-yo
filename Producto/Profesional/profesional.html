@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estudio Contable | Soluciones Financieras</title>
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="./profesional.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <div id="header"></div>
+  <body>
+    <!-- -------------------------------------------------------------- -->
+    <header class="header-profesional">
+      <a href="#hero" class="logo">Estudio Contable</a>
+      <nav class="nav">
+        <a href="#servicios" class="nav-link">Servicios</a>
+        <a href="#quienes-somos" class="nav-link">Quiénes Somos</a>
+        <a href="#equipo" class="nav-link">Equipo</a>
+        <a href="#contacto" class="nav-link btn-contacto">Contacto</a>
+      </nav>
+      <div class="hamburger-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </header>
+
+    <main>
+      <section id="hero" class="hero">
+        <div class="hero-content">
+          <h1>Soluciones Contables y Fiscales para Tu Crecimiento</h1>
+          <p>
+            Expertos en optimizar tus finanzas y asegurar el cumplimiento de tus
+            obligaciones.
+          </p>
+          <a href="#servicios" class="btn btn-primary"
+            >Descubre Nuestros Servicios</a
+          >
+        </div>
+      </section>
+
+      <section id="servicios" class="services section">
+        <h2>Nuestros Servicios</h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <i class="fas fa-chart-line"></i>
+            <h3>Contabilidad General</h3>
+            <p>
+              Mantenimiento de registros, informes financieros y análisis de
+              resultados.
+            </p>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-file-invoice-dollar"></i>
+            <h3>Asesoría Fiscal</h3>
+            <p>
+              Planificación de impuestos y preparación de declaraciones para
+              empresas y particulares.
+            </p>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-users-cog"></i>
+            <h3>Gestión de Nómina</h3>
+            <p>
+              Administración de salarios, liquidaciones y obligaciones sociales
+              de tu personal.
+            </p>
+          </div>
+          <div class="service-card">
+            <i class="fas fa-handshake"></i>
+            <h3>Consultoría Financiera</h3>
+            <p>
+              Análisis de viabilidad, proyecciones y optimización de recursos.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="quienes-somos" class="about section">
+        <div class="about-content">
+          <h2>Quiénes Somos</h2>
+          <p>
+            Somos un equipo de contadores públicos dedicados a ofrecer un
+            servicio cercano y de alta calidad. Con más de 15 años de
+            experiencia, nos enfocamos en brindar tranquilidad a nuestros
+            clientes, permitiéndoles concentrarse en el crecimiento de sus
+            negocios. Nuestra misión es ser tu socio estratégico, no solo tu
+            contador.
+          </p>
+        </div>
+        <div class="about-image">
+          <img
+            src="https://via.placeholder.com/600x400"
+            alt="Estudio contable trabajando"
+          />
+        </div>
+      </section>
+
+      <section id="equipo" class="team section">
+        <h2>Nuestro Equipo</h2>
+        <div class="team-grid">
+          <div class="team-member">
+            <img
+              src="https://via.placeholder.com/200"
+              alt="Miembro del equipo 1"
+            />
+            <h3>Juan Pérez</h3>
+            <p>Socio Fundador</p>
+          </div>
+          <div class="team-member">
+            <img
+              src="https://via.placeholder.com/200"
+              alt="Miembro del equipo 2"
+            />
+            <h3>María Gómez</h3>
+            <p>Especialista Fiscal</p>
+          </div>
+          <div class="team-member">
+            <img
+              src="https://via.placeholder.com/200"
+              alt="Miembro del equipo 3"
+            />
+            <h3>Laura Torres</h3>
+            <p>Contadora Senior</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacto" class="contact section">
+        <h2>Hablemos de tus Finanzas</h2>
+        <div class="contact-container">
+          <div class="contact-info">
+            <h3>Detalles de Contacto</h3>
+            <p>
+              <i class="fas fa-map-marker-alt"></i> Dirección: Calle Falsa 123,
+              Ciudad
+            </p>
+            <p><i class="fas fa-phone"></i> Teléfono: +54 9 11 1234 5678</p>
+            <p>
+              <i class="fas fa-envelope"></i> Email:
+              contacto@estudiocontable.com
+            </p>
+          </div>
+          <form id="contactForm" class="contact-form">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" required />
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required />
+
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+
+            <button type="submit" class="btn btn-primary">
+              Enviar Mensaje
+            </button>
+            <p id="formMessage" class="form-message"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <p>&copy; 2024 Estudio Contable. Todos los derechos reservados.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </footer>
+    <div id="whatsapp"></div>
+    <div id="footer"></div>
+  </body>
+  <script src="/Whatsapp/load-whatsapp.js"></script>
+  <script src="/Footer/load-footer.js"></script>
+  <script src="profesional.js"></script>
+  <script src="../../script.js"></script>
+  <script src="../../load_header.js"></script>
+</html>
